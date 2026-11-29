@@ -1102,6 +1102,107 @@ section[id^='parte-'],
   text-align: center;
 }
 
+/* Botão flutuante de contato para reportar erro ou conteúdo faltando. */
+.contact-widget {
+  position: fixed;
+  z-index: 40;
+  right: clamp(12px, 2vw, 28px);
+  bottom: clamp(12px, 3vh, 28px);
+  display: grid;
+  justify-items: end;
+  gap: 12px;
+}
+.contact-fab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--rocket);
+  color: var(--black);
+  box-shadow: 0 8px 24px #00000080;
+  cursor: pointer;
+  transition:
+    opacity 200ms var(--action-ease),
+    transform 200ms var(--action-ease);
+}
+.contact-fab:hover {
+  opacity: 0.85;
+}
+.contact-fab:active {
+  transform: scale(0.94);
+}
+.contact-fab svg {
+  width: 22px;
+  height: 22px;
+}
+.contact-panel {
+  width: min(300px, calc(100vw - 32px));
+  padding: 18px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--tile);
+  box-shadow: 0 16px 40px #00000080;
+  animation: map-enter 250ms ease both;
+}
+.contact-title {
+  font-weight: 700;
+  color: var(--white);
+}
+.contact-text {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--ink);
+  text-decoration: none;
+}
+a.contact-row:hover {
+  border-color: var(--rocket);
+}
+.contact-row svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.contact-row code {
+  font-size: 14px;
+}
+.contact-copy {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    opacity 200ms var(--action-ease),
+    border-color 200ms var(--action-ease);
+}
+.contact-copy:hover {
+  opacity: 0.85;
+  border-color: var(--rocket);
+}
+.contact-note {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--rocket);
+}
+
 @media (max-width: 840px) {
   .mission-stats,
   .battle-grid,

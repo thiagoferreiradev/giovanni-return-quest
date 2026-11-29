@@ -9,6 +9,7 @@ import { RocketTeam } from './components/RocketTeam.jsx';
 import { RocketAirship } from './components/RocketAirship.jsx';
 import { RocketHeadquarters } from './components/RocketHeadquarters.jsx';
 import { QuestRewards } from './components/QuestRewards.jsx';
+import { ContactButton } from './components/ContactButton.jsx';
 import { SiteMap } from './components/SiteMap.jsx';
 import { ExternalIcon, GithubIcon, KickIcon, TwitchIcon } from './components/StreamIcons.jsx';
 import { trailerUrl } from './links.js';
@@ -260,6 +261,7 @@ export function App() {
         <QuestRewards />
         <Credits />
       </main>
+      <ContactButton />
     </div>
   );
 }
