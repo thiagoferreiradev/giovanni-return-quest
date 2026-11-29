@@ -24,9 +24,12 @@ export function SiteMap() {
   const transitionRef = useRef(null);
 
   useLayoutEffect(() => {
-    if (!transitionRef.current) return;
-    const transition = Flip.from(transitionRef.current, { duration: 0.65, ease: 'power2.inOut', absolute: false });
+    const state = transitionRef.current;
     transitionRef.current = null;
+    // Sem estado capturado não há de onde animar; com movimento reduzido, troca direto.
+    if (!state) return;
+    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    const transition = Flip.from(state, { duration: 0.65, ease: 'power2.inOut', absolute: false });
     return () => transition.kill();
   }, [active]);
 
@@ -37,8 +40,9 @@ export function SiteMap() {
       const visible = [...ratios.entries()].filter(([, ratio]) => ratio > 0).sort((a, b) => b[1] - a[1]);
       const partId = visible[0]?.[0];
       if (!partId || activeRef.current === partId) return;
-      const changesLayout = (activeRef.current === 'inicio') !== (partId === 'inicio');
-      if (changesLayout && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      // Captura o layout atual a cada troca: se outra troca interromper esta
+      // animação no meio do caminho, a próxima parte do ponto exato onde parou.
+      if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
         transitionRef.current = Flip.getState(navRef.current);
       }
       activeRef.current = partId;
