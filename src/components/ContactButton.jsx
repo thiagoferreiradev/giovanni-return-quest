@@ -25,19 +25,27 @@ function ReportIcon() {
 
 export function ContactButton() {
   const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
   const [copied, setCopied] = useState(false);
   const widgetRef = useRef(null);
   const resetRef = useRef(null);
+  const closeRef = useRef(null);
 
-  useEffect(() => () => window.clearTimeout(resetRef.current), []);
+  useEffect(
+    () => () => {
+      window.clearTimeout(resetRef.current);
+      window.clearTimeout(closeRef.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     if (!open) return;
     const onKey = (event) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') requestClose();
     };
     const onPointer = (event) => {
-      if (widgetRef.current && !widgetRef.current.contains(event.target)) setOpen(false);
+      if (widgetRef.current && !widgetRef.current.contains(event.target)) requestClose();
     };
     document.addEventListener('keydown', onKey);
     document.addEventListener('pointerdown', onPointer);
@@ -46,6 +54,15 @@ export function ContactButton() {
       document.removeEventListener('pointerdown', onPointer);
     };
   }, [open]);
+
+  function requestClose() {
+    window.clearTimeout(closeRef.current);
+    setClosing(true);
+    closeRef.current = window.setTimeout(() => {
+      setOpen(false);
+      setClosing(false);
+    }, 180);
+  }
 
   async function copyDiscord() {
     window.clearTimeout(resetRef.current);
@@ -61,7 +78,12 @@ export function ContactButton() {
   return (
     <div className="contact-widget" ref={widgetRef}>
       {open && (
-        <div className="contact-panel" role="dialog" aria-label="Reportar erro ou sugestão" id="contact-panel">
+        <div
+          className={closing ? 'contact-panel contact-panel-closing' : 'contact-panel'}
+          role="dialog"
+          aria-label="Reportar erro ou sugestão"
+          id="contact-panel"
+        >
           <p className="contact-title">Achou um erro ou sente falta de algo?</p>
           <p className="contact-text">Fale com o Yoshi (Vinicius), autor do guia, pelos canais abaixo.</p>
           <a className="contact-row" href={TWITCH_URL} target="_blank" rel="noreferrer">
@@ -90,8 +112,8 @@ export function ContactButton() {
         type="button"
         aria-expanded={open}
         aria-controls="contact-panel"
-        aria-label={open ? 'Fechar contato' : 'Abrir contato'}
-        onClick={() => setOpen((value) => !value)}
+        aria-label={open && !closing ? 'Fechar contato' : 'Abrir contato'}
+        onClick={() => (open && !closing ? requestClose() : setOpen(true))}
       >
         <ReportIcon />
       </button>
