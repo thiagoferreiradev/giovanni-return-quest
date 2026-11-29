@@ -1051,6 +1051,17 @@ section[id^='parte-'],
 }
 .credit-card a {
   text-underline-offset: 3px;
+  transition: color 200ms var(--action-ease);
+}
+.credit-card a:hover {
+  color: var(--white);
+}
+.credit-card p a[target='_blank']::after,
+.credit-card li a[target='_blank']::after {
+  content: '↗';
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 0.85em;
 }
 .stream-links {
   display: flex;

@@ -195,7 +195,7 @@ function Credits() {
               <li>Prints das rotas via Lightshot</li>
               <li>
                 <a href={trailerUrl} target="_blank" rel="noreferrer">
-                  Trailer oficial no YouTube ↗
+                  Trailer oficial no YouTube
                 </a>
               </li>
               <li>
