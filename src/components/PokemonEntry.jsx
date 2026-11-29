@@ -12,7 +12,7 @@ export function PokemonEntry({ name, sprite = spriteName(name) }) {
   const icon = sprites[`../../assets/pokemon/${sprite}.png`];
   return (
     <span className="pokemon-entry">
-      {icon && <img src={icon} alt="" width="32" height="32" loading="lazy" />}
+      {icon && <img src={icon} alt="" loading="lazy" />}
       <span>{name}</span>
     </span>
   );
