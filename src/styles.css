@@ -606,8 +606,11 @@ h3 {
   gap: 8px;
 }
 .pokemon-entry img {
-  flex: 0 0 38px;
+  flex: none;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
+  object-position: center;
 }
 .pokemon-entry span {
   overflow-wrap: anywhere;
