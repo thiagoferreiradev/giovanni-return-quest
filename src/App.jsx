@@ -10,7 +10,7 @@ import { RocketAirship } from './components/RocketAirship.jsx';
 import { RocketHeadquarters } from './components/RocketHeadquarters.jsx';
 import { QuestRewards } from './components/QuestRewards.jsx';
 import { SiteMap } from './components/SiteMap.jsx';
-import { GithubIcon, KickIcon, TwitchIcon } from './components/StreamIcons.jsx';
+import { ExternalIcon, GithubIcon, KickIcon, TwitchIcon } from './components/StreamIcons.jsx';
 import { trailerUrl } from './links.js';
 import { animatePage } from './motion.js';
 
@@ -178,14 +178,22 @@ function Credits() {
             <h3>Ícones e sprites</h3>
             <ul>
               <li>
-                <a href="https://wiki.pokexgames.com/P%C3%A1gina_principal">Wiki PokeXGames</a> — ícones de Pokémon e
-                clãs
+                <a href="https://wiki.pokexgames.com/P%C3%A1gina_principal" target="_blank" rel="noreferrer">
+                  Wiki PokeXGames <ExternalIcon />
+                </a>{' '}
+                — ícones de Pokémon e clãs
               </li>
               <li>
-                <a href="https://play.pokemonshowdown.com/sprites/">Pokémon Showdown</a> — sprites shiny
+                <a href="https://play.pokemonshowdown.com/sprites/" target="_blank" rel="noreferrer">
+                  Pokémon Showdown <ExternalIcon />
+                </a>{' '}
+                — sprites shiny
               </li>
               <li>
-                <a href="https://github.com/PokeAPI/sprites">PokéAPI</a> — sprites
+                <a href="https://github.com/PokeAPI/sprites" target="_blank" rel="noreferrer">
+                  PokéAPI <ExternalIcon />
+                </a>{' '}
+                — sprites
               </li>
             </ul>
           </article>
@@ -195,11 +203,14 @@ function Credits() {
               <li>Prints das rotas via Lightshot</li>
               <li>
                 <a href={trailerUrl} target="_blank" rel="noreferrer">
-                  Trailer oficial no YouTube
+                  Trailer oficial no YouTube <ExternalIcon />
                 </a>
               </li>
               <li>
-                Cards com adaptação do <a href="https://21st.dev/@shadcn/components/card">Card do shadcn</a>
+                Cards com adaptação do{' '}
+                <a href="https://21st.dev/@shadcn/components/card" target="_blank" rel="noreferrer">
+                  Card do shadcn <ExternalIcon />
+                </a>
               </li>
             </ul>
           </article>

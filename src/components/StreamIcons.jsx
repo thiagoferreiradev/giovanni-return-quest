@@ -22,3 +22,23 @@ export function GithubIcon() {
     </svg>
   );
 }
+
+// Seta de link externo no estilo Lucide, herdando a cor do link.
+export function ExternalIcon() {
+  return (
+    <svg
+      className="external-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M7 7h10v10" />
+      <path d="M7 17 17 7" />
+    </svg>
+  );
+}

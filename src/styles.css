@@ -1056,12 +1056,11 @@ section[id^='parte-'],
 .credit-card a:hover {
   color: var(--white);
 }
-.credit-card p a[target='_blank']::after,
-.credit-card li a[target='_blank']::after {
-  content: '↗';
-  display: inline-block;
+.external-icon {
+  width: 0.85em;
+  height: 0.85em;
   margin-left: 4px;
-  font-size: 0.85em;
+  vertical-align: -0.125em;
 }
 .stream-links {
   display: flex;
